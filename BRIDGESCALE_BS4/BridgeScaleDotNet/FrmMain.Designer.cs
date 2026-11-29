@@ -46,8 +46,9 @@ namespace BridgeScaleDotNet
             this.panelTitleBar.Controls.Add(this.lblAppContext);
             this.panelTitleBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTitleBar.Location = new System.Drawing.Point(0, 0);
+            this.panelTitleBar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelTitleBar.Name = "panelTitleBar";
-            this.panelTitleBar.Size = new System.Drawing.Size(1000, 36);
+            this.panelTitleBar.Size = new System.Drawing.Size(750, 29);
             this.panelTitleBar.TabIndex = 0;
             // 
             // lblAppName
@@ -55,9 +56,10 @@ namespace BridgeScaleDotNet
             this.lblAppName.AutoSize = true;
             this.lblAppName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblAppName.ForeColor = System.Drawing.Color.White;
-            this.lblAppName.Location = new System.Drawing.Point(28, 7);
+            this.lblAppName.Location = new System.Drawing.Point(21, 6);
+            this.lblAppName.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAppName.Name = "lblAppName";
-            this.lblAppName.Size = new System.Drawing.Size(127, 23);
+            this.lblAppName.Size = new System.Drawing.Size(103, 19);
             this.lblAppName.TabIndex = 0;
             this.lblAppName.Text = "BRIDGE SCALE";
             // 
@@ -67,9 +69,10 @@ namespace BridgeScaleDotNet
             this.lblAppContext.AutoSize = true;
             this.lblAppContext.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblAppContext.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(191)))), ((int)(((byte)(219)))), ((int)(((byte)(254)))));
-            this.lblAppContext.Location = new System.Drawing.Point(831, 8);
+            this.lblAppContext.Location = new System.Drawing.Point(623, 6);
+            this.lblAppContext.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAppContext.Name = "lblAppContext";
-            this.lblAppContext.Size = new System.Drawing.Size(139, 20);
+            this.lblAppContext.Size = new System.Drawing.Size(111, 15);
             this.lblAppContext.TabIndex = 1;
             this.lblAppContext.Text = "Operations Console";
             // 
@@ -80,18 +83,20 @@ namespace BridgeScaleDotNet
             this.panelHero.Controls.Add(this.lblHeroTitle);
             this.panelHero.Controls.Add(this.lblHeroSubtitle);
             this.panelHero.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelHero.Location = new System.Drawing.Point(0, 36);
+            this.panelHero.Location = new System.Drawing.Point(0, 29);
+            this.panelHero.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelHero.Name = "panelHero";
-            this.panelHero.Size = new System.Drawing.Size(1000, 126);
+            this.panelHero.Size = new System.Drawing.Size(750, 102);
             this.panelHero.TabIndex = 1;
             // 
             // picLogo
             // 
             this.picLogo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(82)))), ((int)(((byte)(155)))));
             this.picLogo.Image = global::BridgeScaleDotNet.Properties.Resources.logo;
-            this.picLogo.Location = new System.Drawing.Point(28, 14);
+            this.picLogo.Location = new System.Drawing.Point(21, 11);
+            this.picLogo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.picLogo.Name = "picLogo";
-            this.picLogo.Size = new System.Drawing.Size(126, 92);
+            this.picLogo.Size = new System.Drawing.Size(94, 75);
             this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picLogo.TabIndex = 0;
             this.picLogo.TabStop = false;
@@ -101,9 +106,10 @@ namespace BridgeScaleDotNet
             this.lblHeroTitle.AutoSize = true;
             this.lblHeroTitle.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
             this.lblHeroTitle.ForeColor = System.Drawing.Color.White;
-            this.lblHeroTitle.Location = new System.Drawing.Point(187, 20);
+            this.lblHeroTitle.Location = new System.Drawing.Point(140, 16);
+            this.lblHeroTitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblHeroTitle.Name = "lblHeroTitle";
-            this.lblHeroTitle.Size = new System.Drawing.Size(272, 54);
+            this.lblHeroTitle.Size = new System.Drawing.Size(223, 45);
             this.lblHeroTitle.TabIndex = 1;
             this.lblHeroTitle.Text = "DASHBOARD";
             // 
@@ -112,9 +118,10 @@ namespace BridgeScaleDotNet
             this.lblHeroSubtitle.AutoSize = true;
             this.lblHeroSubtitle.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.lblHeroSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(219)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
-            this.lblHeroSubtitle.Location = new System.Drawing.Point(186, 84);
+            this.lblHeroSubtitle.Location = new System.Drawing.Point(140, 68);
+            this.lblHeroSubtitle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblHeroSubtitle.Name = "lblHeroSubtitle";
-            this.lblHeroSubtitle.Size = new System.Drawing.Size(398, 25);
+            this.lblHeroSubtitle.Size = new System.Drawing.Size(312, 20);
             this.lblHeroSubtitle.TabIndex = 2;
             this.lblHeroSubtitle.Text = "Manage weighing operations with confidence";
             // 
@@ -129,9 +136,10 @@ namespace BridgeScaleDotNet
             this.panelActions.Controls.Add(this.btnWeightAdd);
             this.panelActions.Controls.Add(this.btnWeightReport);
             this.panelActions.Controls.Add(this.btnExit);
-            this.panelActions.Location = new System.Drawing.Point(28, 176);
+            this.panelActions.Location = new System.Drawing.Point(21, 143);
+            this.panelActions.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelActions.Name = "panelActions";
-            this.panelActions.Size = new System.Drawing.Size(944, 286);
+            this.panelActions.Size = new System.Drawing.Size(708, 233);
             this.panelActions.TabIndex = 2;
             // 
             // btnWeightReportLocal
@@ -141,9 +149,10 @@ namespace BridgeScaleDotNet
             this.btnWeightReportLocal.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnWeightReportLocal.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.btnWeightReportLocal.ForeColor = System.Drawing.Color.White;
-            this.btnWeightReportLocal.Location = new System.Drawing.Point(219, 174);
+            this.btnWeightReportLocal.Location = new System.Drawing.Point(164, 141);
+            this.btnWeightReportLocal.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnWeightReportLocal.Name = "btnWeightReportLocal";
-            this.btnWeightReportLocal.Size = new System.Drawing.Size(235, 78);
+            this.btnWeightReportLocal.Size = new System.Drawing.Size(176, 63);
             this.btnWeightReportLocal.TabIndex = 6;
             this.btnWeightReportLocal.Text = "LOCAL REPORT";
             this.btnWeightReportLocal.UseVisualStyleBackColor = false;
@@ -154,9 +163,10 @@ namespace BridgeScaleDotNet
             this.lblActionHeading.AutoSize = true;
             this.lblActionHeading.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.lblActionHeading.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(63)))), ((int)(((byte)(117)))));
-            this.lblActionHeading.Location = new System.Drawing.Point(28, 16);
+            this.lblActionHeading.Location = new System.Drawing.Point(21, 13);
+            this.lblActionHeading.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblActionHeading.Name = "lblActionHeading";
-            this.lblActionHeading.Size = new System.Drawing.Size(177, 35);
+            this.lblActionHeading.Size = new System.Drawing.Size(143, 28);
             this.lblActionHeading.TabIndex = 0;
             this.lblActionHeading.Text = "Quick Actions";
             // 
@@ -165,9 +175,10 @@ namespace BridgeScaleDotNet
             this.lblActionHint.AutoSize = true;
             this.lblActionHint.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblActionHint.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(85)))), ((int)(((byte)(105)))));
-            this.lblActionHint.Location = new System.Drawing.Point(31, 51);
+            this.lblActionHint.Location = new System.Drawing.Point(23, 41);
+            this.lblActionHint.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblActionHint.Name = "lblActionHint";
-            this.lblActionHint.Size = new System.Drawing.Size(241, 20);
+            this.lblActionHint.Size = new System.Drawing.Size(190, 15);
             this.lblActionHint.TabIndex = 1;
             this.lblActionHint.Text = "Choose an operation to get started";
             // 
@@ -178,9 +189,10 @@ namespace BridgeScaleDotNet
             this.btnNewWeight.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNewWeight.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.btnNewWeight.ForeColor = System.Drawing.Color.White;
-            this.btnNewWeight.Location = new System.Drawing.Point(30, 84);
+            this.btnNewWeight.Location = new System.Drawing.Point(22, 68);
+            this.btnNewWeight.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnNewWeight.Name = "btnNewWeight";
-            this.btnNewWeight.Size = new System.Drawing.Size(424, 78);
+            this.btnNewWeight.Size = new System.Drawing.Size(318, 63);
             this.btnNewWeight.TabIndex = 2;
             this.btnNewWeight.Text = "NET WEIGHT";
             this.btnNewWeight.UseVisualStyleBackColor = false;
@@ -193,9 +205,10 @@ namespace BridgeScaleDotNet
             this.btnWeightAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnWeightAdd.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.btnWeightAdd.ForeColor = System.Drawing.Color.White;
-            this.btnWeightAdd.Location = new System.Drawing.Point(468, 84);
+            this.btnWeightAdd.Location = new System.Drawing.Point(351, 68);
+            this.btnWeightAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnWeightAdd.Name = "btnWeightAdd";
-            this.btnWeightAdd.Size = new System.Drawing.Size(424, 78);
+            this.btnWeightAdd.Size = new System.Drawing.Size(318, 63);
             this.btnWeightAdd.TabIndex = 3;
             this.btnWeightAdd.Text = "WEIGHT ADD";
             this.btnWeightAdd.UseVisualStyleBackColor = false;
@@ -208,9 +221,10 @@ namespace BridgeScaleDotNet
             this.btnWeightReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnWeightReport.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.btnWeightReport.ForeColor = System.Drawing.Color.White;
-            this.btnWeightReport.Location = new System.Drawing.Point(30, 174);
+            this.btnWeightReport.Location = new System.Drawing.Point(22, 141);
+            this.btnWeightReport.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnWeightReport.Name = "btnWeightReport";
-            this.btnWeightReport.Size = new System.Drawing.Size(175, 78);
+            this.btnWeightReport.Size = new System.Drawing.Size(131, 63);
             this.btnWeightReport.TabIndex = 4;
             this.btnWeightReport.Text = "REPORT";
             this.btnWeightReport.UseVisualStyleBackColor = false;
@@ -223,9 +237,10 @@ namespace BridgeScaleDotNet
             this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnExit.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.btnExit.ForeColor = System.Drawing.Color.White;
-            this.btnExit.Location = new System.Drawing.Point(468, 174);
+            this.btnExit.Location = new System.Drawing.Point(351, 141);
+            this.btnExit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(424, 78);
+            this.btnExit.Size = new System.Drawing.Size(318, 63);
             this.btnExit.TabIndex = 5;
             this.btnExit.Text = "EXIT";
             this.btnExit.UseVisualStyleBackColor = false;
@@ -238,9 +253,10 @@ namespace BridgeScaleDotNet
             this.panelStatus.Controls.Add(this.lblStatusIndicator);
             this.panelStatus.Controls.Add(this.lblStatusText);
             this.panelStatus.Controls.Add(this.textMessage1);
-            this.panelStatus.Location = new System.Drawing.Point(28, 475);
+            this.panelStatus.Location = new System.Drawing.Point(21, 386);
+            this.panelStatus.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelStatus.Name = "panelStatus";
-            this.panelStatus.Size = new System.Drawing.Size(944, 50);
+            this.panelStatus.Size = new System.Drawing.Size(708, 41);
             this.panelStatus.TabIndex = 3;
             // 
             // lblStatusIndicator
@@ -248,9 +264,10 @@ namespace BridgeScaleDotNet
             this.lblStatusIndicator.AutoSize = true;
             this.lblStatusIndicator.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             this.lblStatusIndicator.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(145)))), ((int)(((byte)(67)))));
-            this.lblStatusIndicator.Location = new System.Drawing.Point(20, 9);
+            this.lblStatusIndicator.Location = new System.Drawing.Point(15, 7);
+            this.lblStatusIndicator.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblStatusIndicator.Name = "lblStatusIndicator";
-            this.lblStatusIndicator.Size = new System.Drawing.Size(33, 37);
+            this.lblStatusIndicator.Size = new System.Drawing.Size(26, 30);
             this.lblStatusIndicator.TabIndex = 0;
             this.lblStatusIndicator.Text = "●";
             // 
@@ -259,9 +276,10 @@ namespace BridgeScaleDotNet
             this.lblStatusText.AutoSize = true;
             this.lblStatusText.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblStatusText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.lblStatusText.Location = new System.Drawing.Point(49, 14);
+            this.lblStatusText.Location = new System.Drawing.Point(37, 11);
+            this.lblStatusText.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblStatusText.Name = "lblStatusText";
-            this.lblStatusText.Size = new System.Drawing.Size(118, 23);
+            this.lblStatusText.Size = new System.Drawing.Size(100, 19);
             this.lblStatusText.TabIndex = 1;
             this.lblStatusText.Text = "System ready";
             // 
@@ -272,27 +290,29 @@ namespace BridgeScaleDotNet
             this.textMessage1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.textMessage1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.textMessage1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(64)))), ((int)(((byte)(175)))));
-            this.textMessage1.Location = new System.Drawing.Point(496, 13);
+            this.textMessage1.Location = new System.Drawing.Point(279, 11);
+            this.textMessage1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.textMessage1.Multiline = true;
             this.textMessage1.Name = "textMessage1";
             this.textMessage1.ReadOnly = true;
-            this.textMessage1.Size = new System.Drawing.Size(424, 23);
+            this.textMessage1.Size = new System.Drawing.Size(411, 19);
             this.textMessage1.TabIndex = 2;
             this.textMessage1.Text = "Data sync to server every 5 minutes";
             this.textMessage1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // FrmMain
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(246)))), ((int)(((byte)(252)))));
-            this.ClientSize = new System.Drawing.Size(1000, 570);
+            this.ClientSize = new System.Drawing.Size(750, 463);
             this.ControlBox = false;
             this.Controls.Add(this.panelStatus);
             this.Controls.Add(this.panelActions);
             this.Controls.Add(this.panelHero);
             this.Controls.Add(this.panelTitleBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FrmMain";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Bridge Scale";
