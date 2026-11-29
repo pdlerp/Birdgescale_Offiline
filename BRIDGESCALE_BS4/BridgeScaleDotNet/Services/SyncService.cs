@@ -52,6 +52,7 @@ namespace BridgeScaleDotNet.Services
 
                     var response = await client.GetAsync(
                         "https://btlerp.badshatex.com/api/scaleInformation/ping"
+                        //"http://localhost:30473/api/scaleInformation/ping"
                     );
 
                     if (!response.IsSuccessStatusCode)
@@ -115,7 +116,7 @@ namespace BridgeScaleDotNet.Services
         {
             //btnSync.Enabled = false;
 
-            if (!int.TryParse(BridgeScaleDotNet.Models.LocalStorage.CounterID, out int counterId) || counterId <= 0)
+            if (!int.TryParse(Models.LocalStorage.CounterID, out int counterId) || counterId <= 0)
                 return "Sync skipped: no counter is selected.";
 
             if (counterId == 4)
@@ -240,6 +241,7 @@ namespace BridgeScaleDotNet.Services
                     BSNameWithID = row["BSNameWithID"]?.ToString(),
                     SellerName = row["SellerName"]?.ToString(),
                     BuyerName = row["BuyerName"]?.ToString(),
+                    ScaleNote = row["ScaleNote"]?.ToString(),
                     Childs = new List<Scale_Information>()
                 };
                 result.Childs.Add(info);

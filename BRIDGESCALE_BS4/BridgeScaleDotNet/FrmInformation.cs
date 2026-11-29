@@ -12,6 +12,7 @@ using System.IO.Ports;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace BridgeScaleDotNet
 {
@@ -78,6 +79,7 @@ namespace BridgeScaleDotNet
         private bool _isLoadingAction;
 
         private readonly SyncService _syncService = new SyncService();
+        System.Windows.Forms.ToolTip toolTip = new System.Windows.Forms.ToolTip();
         public FrmInformation()
         {
             
@@ -135,6 +137,19 @@ namespace BridgeScaleDotNet
             cmbOwnTruck.DisplayMember = "TruckNo";
             cmbOwnTruck.ValueMember = "TruckID";
             cmbOwnTruck.TextUpdate += cmbOwnTruck_TextUpdate;
+            
+            toolTip.SetToolTip(textScaleNote, "Enter any relevant notes or remarks for the Store or Audit Department, if required.");
+        }
+
+        private void textScaleNote_Enter(object sender, EventArgs e)
+        {
+            toolTip.Show(
+                "Enter any relevant notes or remarks for the Store or Audit Department, if required.",
+                textScaleNote,
+                0,
+                textScaleNote.Height,
+                5000
+            );
         }
 
         //private void ApplyProfessionalStyle()
@@ -931,6 +946,8 @@ namespace BridgeScaleDotNet
                                 WeightType("OUT");
                                 cmbWeightType.SelectedValue = 2;
                             }
+
+                            textScaleNote.Text = SafeValue(r["ScaleNote"]);
                         }
                         finally
                         {
@@ -1242,11 +1259,11 @@ namespace BridgeScaleDotNet
                 INSERT INTO Scale_Information
                 (CounterID, BSNameWithID, BSName, date_c, weight_id, weight_type, quantity,
                  operator_name, driver_name, truck_no, challan, ClientID_Seller,
-                 ClientID_Buyer, status, g_w_time, t_w_time, matrial_code, matrial_name, g_w_unite, t_w_unite, TransferFrom, TransferTo, SellerName, BuyerName)
+                 ClientID_Buyer, status, g_w_time, t_w_time, matrial_code, matrial_name, g_w_unite, t_w_unite, TransferFrom, TransferTo, SellerName, BuyerName, ScaleNote)
                 VALUES
                 (@CounterID, @BSNameWithID, @BSName, @date_c, @weight_id, @weight_type, @quantity,
                  @operator_name, @driver_name, @truck_no, @challan, @ClientID_Seller,
-                 @ClientID_Buyer, @status, @g_w_time, @t_w_time, @matrial_code, @matrial_name, @g_w_unite, @t_w_unite, @TransferFrom, @TransferTo, @SellerName, @BuyerName)";
+                 @ClientID_Buyer, @status, @g_w_time, @t_w_time, @matrial_code, @matrial_name, @g_w_unite, @t_w_unite, @TransferFrom, @TransferTo, @SellerName, @BuyerName, @ScaleNote)";
 
             DbContext.Exec(sql, BuildParameters(weightId, bsName, bSNameWithID, counterID));
         }
@@ -1276,6 +1293,7 @@ namespace BridgeScaleDotNet
                     TransferTo       = @TransferTo,
                     SellerName       = @SellerName,
                     BuyerName        = @BuyerName,
+                    ScaleNote        = @ScaleNote,
                     IsSyncDataToServer = @IsSyncDataToServer
                     WHERE weight_id      = @weight_id AND CounterID = @CounterID";
 
@@ -1332,6 +1350,7 @@ namespace BridgeScaleDotNet
                 { "@TransferTo", cmbTransferTo.SelectedValue },
                 { "@BuyerName", txtBuyerName.Text },
                 { "@SellerName", txtSellerName.Text },
+                { "@ScaleNote", textScaleNote.Text },
                 { "@IsSyncDataToServer", 0 },
             };
         }
@@ -1458,7 +1477,8 @@ namespace BridgeScaleDotNet
 
         private async Task GetReportAsync(string infoID, ReportLoadingForm loadingForm = null)
         {
-            string bsName = cmbScale.SelectedValue.ToString();
+            string bsName = cmbScale.Text;
+            //string weithID_P = cmbScale.SelectedValue.ToString();
 
             var infoIDStr = infoID.ToString();
 
@@ -1480,7 +1500,7 @@ namespace BridgeScaleDotNet
                 {
                     rptScaleInfoSub result = new rptScaleInfoSub();
                     result.Parameters["InformationID"].Value = informationID;
-                    result.Parameters["InformationID"].Visible = false;
+                    //result.Parameters["bsName"].Value = bsName;
                     result.RequestParameters = false;
                     result.CreateDocument();
                     return result;
@@ -1783,7 +1803,8 @@ namespace BridgeScaleDotNet
         {
             if (forceReload || string.IsNullOrWhiteSpace(cmbMaterial.Text))
             {
-                string query = "SELECT *, Matrial_desc_WithCode = concat(Matrial_code, '  ', Matrial_desc) FROM Scale_Matrial WHERE ISNULL(IsDelete, 0) = 0";
+                //string query = "SELECT *, Matrial_desc_WithCode = concat(Matrial_code, '  ', Matrial_desc) FROM Scale_Matrial WHERE ISNULL(IsDelete, 0) = 0";
+                string query = "SELECT *, Matrial_desc_WithCode = Matrial_desc FROM Scale_Matrial WHERE ISNULL(IsDelete, 0) = 0";
                 dt = DbContext.Execute(query);
 
                 _allMeterialCode = dt;
@@ -2020,6 +2041,7 @@ namespace BridgeScaleDotNet
         public string BSNameWithID1 { get; set; }
         public string SellerName { get; set; }
         public string BuyerName { get; set; }
+        public string ScaleNote { get; set; }
         public List<Scale_Information> Childs { get; set; }
         public List<ScaleSyncResultDtls> SavedItems { get; set; }
     }
