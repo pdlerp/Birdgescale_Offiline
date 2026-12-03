@@ -59,10 +59,10 @@ namespace BridgeScaleDotNet.Services
                     {
                         var content = await response.Content.ReadAsStringAsync();
 
-                        MessageBox.Show(
-                            $"Status: {(int)response.StatusCode} {response.StatusCode}\n\n" +
-                            $"Response: {content}"
-                        );
+                        //MessageBox.Show(
+                        //    $"Status: {(int)response.StatusCode} {response.StatusCode}\n\n" +
+                        //    $"Response: {content}"
+                        //);
 
                         return false;
                     }
@@ -81,34 +81,6 @@ namespace BridgeScaleDotNet.Services
                 return false;
             }
         }
-
-        //public async bool PingServer()
-        //{
-        //    bool isServerAvailable = false;
-        //    using (HttpClient client = new HttpClient())
-        //    {
-        //        client.Timeout = TimeSpan.FromSeconds(10);
-
-        //        var response = await client.GetAsync(
-        //            "https://btlerp.badshatex.com/api/scaleInformation/ping"
-        //        );
-
-        //        if (!response.IsSuccessStatusCode)
-        //        {
-        //            var content = await response.Content.ReadAsStringAsync();
-
-        //            MessageBox.Show(
-        //                $"Status: {(int)response.StatusCode} {response.StatusCode}\n\n" +
-        //                $"Response: {content}"
-        //            );
-
-        //            isServerAvailable = false;
-        //        }
-
-        //        isServerAvailable = true;
-        //    }
-        //    return isServerAvailable;
-        //}
 
         #region sync Scal Information
 
@@ -170,8 +142,8 @@ namespace BridgeScaleDotNet.Services
 
             using (HttpClient client = new HttpClient())
             {
-                //client.BaseAddress = new Uri("http://localhost:30473/");
-                client.BaseAddress = new Uri("https://btlerp.badshatex.com/");
+                client.BaseAddress = new Uri("http://localhost:30473/");
+                //client.BaseAddress = new Uri("https://btlerp.badshatex.com/");
                 client.Timeout = TimeSpan.FromSeconds(60);
 
                 var response = await client.PostAsync("api/scaleInformation/syncScaleDataFromDesktopApp", content);

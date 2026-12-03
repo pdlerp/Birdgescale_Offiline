@@ -11,6 +11,11 @@ namespace BTLERP.Web.Report.Scale
         public rptScaleInfoSub()
         {
             InitializeComponent();
+
+            this.PaperKind = System.Drawing.Printing.PaperKind.Letter;
+            this.Landscape = false;
+            this.Margins = new System.Drawing.Printing.Margins(30, 30, 30, 30);
+            this.ShowPrintMarginsWarning = false;
         }
     }
 }

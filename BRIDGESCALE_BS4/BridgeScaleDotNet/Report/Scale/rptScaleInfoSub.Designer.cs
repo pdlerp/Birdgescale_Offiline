@@ -262,13 +262,13 @@
             this.xrLabel5,
             this.xrLabel6});
             this.PageHeader.Font = new DevExpress.Drawing.DXFont("Tahoma", 9.75F);
-            this.PageHeader.HeightF = 1026.167F;
+            this.PageHeader.HeightF = 1011.844F;
             this.PageHeader.Name = "PageHeader";
             this.PageHeader.StylePriority.UseFont = false;
             // 
             // xrTable2
             // 
-            this.xrTable2.LocationFloat = new DevExpress.Utils.PointFloat(0F, 662.3334F);
+            this.xrTable2.LocationFloat = new DevExpress.Utils.PointFloat(0F, 624.3334F);
             this.xrTable2.Name = "xrTable2";
             this.xrTable2.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 96F);
             this.xrTable2.Rows.AddRange(new DevExpress.XtraReports.UI.XRTableRow[] {
@@ -1060,7 +1060,7 @@
             this.xrLabel7.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[ScaleDescription]")});
             this.xrLabel7.Font = new DevExpress.Drawing.DXFont("Arial", 8F);
-            this.xrLabel7.LocationFloat = new DevExpress.Utils.PointFloat(240.1675F, 602.7507F);
+            this.xrLabel7.LocationFloat = new DevExpress.Utils.PointFloat(240.1675F, 564.7507F);
             this.xrLabel7.Multiline = true;
             this.xrLabel7.Name = "xrLabel7";
             this.xrLabel7.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -1074,7 +1074,7 @@
             this.xrLabel8.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[UnitName]")});
             this.xrLabel8.Font = new DevExpress.Drawing.DXFont("Arial", 9.75F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrLabel8.LocationFloat = new DevExpress.Utils.PointFloat(240.1676F, 582.9729F);
+            this.xrLabel8.LocationFloat = new DevExpress.Utils.PointFloat(240.1676F, 544.9729F);
             this.xrLabel8.Multiline = true;
             this.xrLabel8.Name = "xrLabel8";
             this.xrLabel8.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -1087,7 +1087,7 @@
             // 
             this.xrLabel9.Borders = DevExpress.XtraPrinting.BorderSide.Top;
             this.xrLabel9.BorderWidth = 1.5F;
-            this.xrLabel9.LocationFloat = new DevExpress.Utils.PointFloat(617F, 989.3334F);
+            this.xrLabel9.LocationFloat = new DevExpress.Utils.PointFloat(617F, 976.3441F);
             this.xrLabel9.Multiline = true;
             this.xrLabel9.Name = "xrLabel9";
             this.xrLabel9.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -1102,7 +1102,7 @@
             // 
             this.xrLabel10.Borders = DevExpress.XtraPrinting.BorderSide.Top;
             this.xrLabel10.BorderWidth = 1.5F;
-            this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(439.5F, 991.8334F);
+            this.xrLabel10.LocationFloat = new DevExpress.Utils.PointFloat(439.5F, 978.8441F);
             this.xrLabel10.Multiline = true;
             this.xrLabel10.Name = "xrLabel10";
             this.xrLabel10.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -1117,7 +1117,7 @@
             // 
             this.xrLabel11.Borders = DevExpress.XtraPrinting.BorderSide.Top;
             this.xrLabel11.BorderWidth = 1.5F;
-            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(251.1667F, 989.3334F);
+            this.xrLabel11.LocationFloat = new DevExpress.Utils.PointFloat(251.1667F, 976.3441F);
             this.xrLabel11.Multiline = true;
             this.xrLabel11.Name = "xrLabel11";
             this.xrLabel11.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
@@ -1132,7 +1132,7 @@
             // 
             this.xrLabel12.Borders = DevExpress.XtraPrinting.BorderSide.Top;
             this.xrLabel12.BorderWidth = 1.5F;
-            this.xrLabel12.LocationFloat = new DevExpress.Utils.PointFloat(52F, 991.8334F);
+            this.xrLabel12.LocationFloat = new DevExpress.Utils.PointFloat(52F, 978.8441F);
             this.xrLabel12.Multiline = true;
             this.xrLabel12.Name = "xrLabel12";
             this.xrLabel12.Padding = new DevExpress.XtraPrinting.PaddingInfo(2, 2, 0, 0, 100F);
