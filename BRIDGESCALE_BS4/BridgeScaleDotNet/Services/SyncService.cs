@@ -142,8 +142,8 @@ namespace BridgeScaleDotNet.Services
 
             using (HttpClient client = new HttpClient())
             {
-                client.BaseAddress = new Uri("http://localhost:30473/");
-                //client.BaseAddress = new Uri("https://btlerp.badshatex.com/");
+                //client.BaseAddress = new Uri("http://localhost:30473/");
+                client.BaseAddress = new Uri("https://btlerp.badshatex.com/");
                 client.Timeout = TimeSpan.FromSeconds(60);
 
                 var response = await client.PostAsync("api/scaleInformation/syncScaleDataFromDesktopApp", content);
