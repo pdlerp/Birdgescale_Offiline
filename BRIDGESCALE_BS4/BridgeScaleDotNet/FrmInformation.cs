@@ -2042,6 +2042,8 @@ namespace BridgeScaleDotNet
         public string SellerName { get; set; }
         public string BuyerName { get; set; }
         public string ScaleNote { get; set; }
+        public int? TransferFrom { get; set; }
+        public int? TransferTo { get; set; }
         public List<Scale_Information> Childs { get; set; }
         public List<ScaleSyncResultDtls> SavedItems { get; set; }
     }

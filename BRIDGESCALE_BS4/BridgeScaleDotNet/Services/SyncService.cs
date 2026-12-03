@@ -59,10 +59,10 @@ namespace BridgeScaleDotNet.Services
                     {
                         var content = await response.Content.ReadAsStringAsync();
 
-                        MessageBox.Show(
-                            $"Status: {(int)response.StatusCode} {response.StatusCode}\n\n" +
-                            $"Response: {content}"
-                        );
+                        //MessageBox.Show(
+                        //    $"Status: {(int)response.StatusCode} {response.StatusCode}\n\n" +
+                        //    $"Response: {content}"
+                        //);
 
                         return false;
                     }
@@ -81,34 +81,6 @@ namespace BridgeScaleDotNet.Services
                 return false;
             }
         }
-
-        //public async bool PingServer()
-        //{
-        //    bool isServerAvailable = false;
-        //    using (HttpClient client = new HttpClient())
-        //    {
-        //        client.Timeout = TimeSpan.FromSeconds(10);
-
-        //        var response = await client.GetAsync(
-        //            "https://btlerp.badshatex.com/api/scaleInformation/ping"
-        //        );
-
-        //        if (!response.IsSuccessStatusCode)
-        //        {
-        //            var content = await response.Content.ReadAsStringAsync();
-
-        //            MessageBox.Show(
-        //                $"Status: {(int)response.StatusCode} {response.StatusCode}\n\n" +
-        //                $"Response: {content}"
-        //            );
-
-        //            isServerAvailable = false;
-        //        }
-
-        //        isServerAvailable = true;
-        //    }
-        //    return isServerAvailable;
-        //}
 
         #region sync Scal Information
 
@@ -242,6 +214,8 @@ namespace BridgeScaleDotNet.Services
                     SellerName = row["SellerName"]?.ToString(),
                     BuyerName = row["BuyerName"]?.ToString(),
                     ScaleNote = row["ScaleNote"]?.ToString(),
+                    TransferFrom = row["TransferFrom"] != DBNull.Value ? Convert.ToInt32(row["TransferFrom"]) : (int?)null,
+                    TransferTo = row["TransferTo"] != DBNull.Value ? Convert.ToInt32(row["TransferTo"]) : (int?)null,
                     Childs = new List<Scale_Information>()
                 };
                 result.Childs.Add(info);
