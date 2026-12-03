@@ -131,23 +131,23 @@
             this.sqlDataSource1.Name = "sqlDataSource1";
             customSqlQuery1.Name = "MatrialList";
             queryParameter1.Name = "bsName";
-            queryParameter1.Type = typeof(global::DevExpress.DataAccess.Expression);
+            queryParameter1.Type = typeof(DevExpress.DataAccess.Expression);
             queryParameter1.Value = new DevExpress.DataAccess.Expression("?bsName", typeof(string));
             customSqlQuery1.Parameters.AddRange(new DevExpress.DataAccess.Sql.QueryParameter[] {
             queryParameter1});
             customSqlQuery1.Sql = "Select Matrial_desc from Scale_Matrial  where ISNULL(IsDelete,0)=0";
             storedProcQuery1.Name = "Rpt_ScaleSummary";
             queryParameter2.Name = "@FromEntryDate";
-            queryParameter2.Type = typeof(global::DevExpress.DataAccess.Expression);
+            queryParameter2.Type = typeof(DevExpress.DataAccess.Expression);
             queryParameter2.Value = new DevExpress.DataAccess.Expression("?entryDate_Start", typeof(System.DateTime));
             queryParameter3.Name = "@ToEntryDate";
-            queryParameter3.Type = typeof(global::DevExpress.DataAccess.Expression);
+            queryParameter3.Type = typeof(DevExpress.DataAccess.Expression);
             queryParameter3.Value = new DevExpress.DataAccess.Expression("?entryDate_End", typeof(System.DateTime));
             queryParameter4.Name = "@CounterID";
-            queryParameter4.Type = typeof(global::DevExpress.DataAccess.Expression);
+            queryParameter4.Type = typeof(DevExpress.DataAccess.Expression);
             queryParameter4.Value = new DevExpress.DataAccess.Expression("JOIN(?counterID)", typeof(string));
             queryParameter5.Name = "@MaterialDes";
-            queryParameter5.Type = typeof(global::DevExpress.DataAccess.Expression);
+            queryParameter5.Type = typeof(DevExpress.DataAccess.Expression);
             queryParameter5.Value = new DevExpress.DataAccess.Expression("JOIN(?Metrial)", typeof(string));
             storedProcQuery1.Parameters.AddRange(new DevExpress.DataAccess.Sql.QueryParameter[] {
             queryParameter2,
@@ -784,7 +784,7 @@
             // 
             this.entryDate.Description = "Select Scale Date:";
             this.entryDate.Name = "entryDate";
-            this.entryDate.Type = typeof(global::System.DateTime);
+            this.entryDate.Type = typeof(System.DateTime);
             this.entryDate.ValueSourceSettings = new DevExpress.XtraReports.Parameters.RangeParametersSettings(this.entryDate_Start, this.entryDate_End);
             // 
             // entryDate_Start

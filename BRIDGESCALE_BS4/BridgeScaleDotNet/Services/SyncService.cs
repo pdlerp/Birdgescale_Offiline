@@ -214,6 +214,8 @@ namespace BridgeScaleDotNet.Services
                     SellerName = row["SellerName"]?.ToString(),
                     BuyerName = row["BuyerName"]?.ToString(),
                     ScaleNote = row["ScaleNote"]?.ToString(),
+                    TransferFrom = row["TransferFrom"] != DBNull.Value ? Convert.ToInt32(row["TransferFrom"]) : (int?)null,
+                    TransferTo = row["TransferTo"] != DBNull.Value ? Convert.ToInt32(row["TransferTo"]) : (int?)null,
                     Childs = new List<Scale_Information>()
                 };
                 result.Childs.Add(info);
