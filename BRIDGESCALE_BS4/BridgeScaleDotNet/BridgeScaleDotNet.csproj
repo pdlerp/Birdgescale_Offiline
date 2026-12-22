@@ -325,6 +325,12 @@
     <Compile Include="Models\LoginUser.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Report\Scale\rptScaleInfoSub_PDL.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Report\Scale\rptScaleInfoSub_PDL.Designer.cs">
+      <DependentUpon>rptScaleInfoSub_PDL.cs</DependentUpon>
+    </Compile>
     <Compile Include="Report\Scale\rptScaleInfoSub.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -379,6 +385,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Report\Scale\rptScaleInfoSub_PDL.resx">
+      <DependentUpon>rptScaleInfoSub_PDL.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Report\Scale\rptScaleInfoSub.resx">
       <DependentUpon>rptScaleInfoSub.cs</DependentUpon>
     </EmbeddedResource>

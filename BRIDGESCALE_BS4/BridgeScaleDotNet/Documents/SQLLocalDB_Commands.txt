@@ -1,0 +1,123 @@
+SQL SERVER LOCALDB - COMMAND REFERENCE
+=====================================
+Run CMD commands in Windows CMD or PowerShell. Run SQL statements in SSMS or SQLCMD.
+Default instance: MSSQLLocalDB. Replace example names and paths as needed.
+This is a reference note, not a script to execute all at once.
+
+1. INSTALLATION AND INSTANCE INFORMATION (CMD)
+---------------------------------------------
+where.exe SqlLocalDB
+SqlLocalDB versions
+SqlLocalDB info
+SqlLocalDB info MSSQLLocalDB
+SqlLocalDB help
+
+2. START, STOP AND RESTART (CMD)
+------------------------------
+SqlLocalDB start MSSQLLocalDB
+SqlLocalDB stop MSSQLLocalDB
+
+Force stop (only when necessary):
+SqlLocalDB stop MSSQLLocalDB -k
+
+Restart:
+SqlLocalDB stop MSSQLLocalDB
+SqlLocalDB start MSSQLLocalDB
+
+3. CREATE INSTANCE (CMD)
+------------------------
+SqlLocalDB create MyLocalDB
+SqlLocalDB start MyLocalDB
+SqlLocalDB info MyLocalDB
+
+Alternative: create using SQL Server 2022, if installed:
+SqlLocalDB create MyLocalDB 16.0 -s
+
+Versions: 2014=12.0, 2016=13.0, 2017=14.0, 2019=15.0, 2022=16.0, 2025=17.0.
+
+4. CONNECT USING SQLCMD (CMD)
+-----------------------------
+where.exe sqlcmd
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E
+
+Inside SQLCMD:
+SELECT @@VERSION;
+GO
+SELECT name, database_id, create_date, state_desc FROM sys.databases;
+GO
+EXIT
+
+5. DIRECT DIAGNOSTICS (CMD)
+---------------------------
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -Q "SELECT @@VERSION"
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -Q "SELECT name,state_desc FROM sys.databases"
+
+6. DATABASE FILE LOCATIONS (SQL)
+--------------------------------
+SELECT DB_NAME(database_id) AS DatabaseName,
+       name AS LogicalName, type_desc AS FileType,
+       physical_name AS FilePath,
+       CAST(size * 8.0 / 1024 AS DECIMAL(18,2)) AS SizeMB
+FROM sys.master_files
+ORDER BY database_id, type;
+GO
+
+7. DATABASE HEALTH AND SIZE (SQL)
+---------------------------------
+DBCC CHECKDB ('YourDatabaseName') WITH NO_INFOMSGS, ALL_ERRORMSGS;
+GO
+USE [YourDatabaseName];
+GO
+EXEC sp_spaceused;
+GO
+
+8. BACKUP AND VERIFICATION
+--------------------------
+Create D:\Backup first and ensure it is writable. WITH INIT overwrites existing backup sets in the target file; use a unique filename to preserve older backups.
+
+SQL:
+BACKUP DATABASE [YourDatabaseName]
+TO DISK = 'D:\Backup\YourDatabaseName.bak'
+WITH INIT, CHECKSUM, STATS = 10;
+GO
+RESTORE VERIFYONLY FROM DISK = 'D:\Backup\YourDatabaseName.bak' WITH CHECKSUM;
+GO
+
+CMD alternative:
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -Q "BACKUP DATABASE [YourDatabaseName] TO DISK='D:\Backup\YourDatabaseName.bak' WITH INIT, CHECKSUM"
+
+9. SSMS CONNECTION
+------------------
+Server type: Database Engine
+Server name: (localdb)\MSSQLLocalDB
+Authentication: Windows Authentication
+
+.NET appsettings.json example:
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=YourDatabaseName;Integrated Security=True;TrustServerCertificate=True;"
+  }
+}
+
+10. ERROR LOGS (CMD)
+--------------------
+explorer "%LOCALAPPDATA%\Microsoft\Microsoft SQL Server Local DB\Instances\MSSQLLocalDB"
+Open error.log.
+
+11. DELETE INSTANCE (CMD - DESTRUCTIVE)
+---------------------------------------
+Back up databases first. Never delete an active application instance unintentionally.
+SqlLocalDB stop MyLocalDB
+SqlLocalDB delete MyLocalDB
+
+12. QUICK DIAGNOSTIC COMMANDS (CMD)
+-----------------------------------
+where.exe SqlLocalDB
+SqlLocalDB versions
+SqlLocalDB info
+SqlLocalDB info MSSQLLocalDB
+SqlLocalDB start MSSQLLocalDB
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -Q "SELECT @@VERSION"
+sqlcmd -S "(localdb)\MSSQLLocalDB" -E -Q "SELECT name,state_desc FROM sys.databases"
+
+NOTE: LocalDB instances are normally Windows-user-specific. Run commands under the same Windows account as the application. SQLCMD must be installed separately if unavailable. Commands have not been executed on your PC.
