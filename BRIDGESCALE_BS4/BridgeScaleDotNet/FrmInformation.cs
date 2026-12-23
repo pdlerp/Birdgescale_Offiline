@@ -1014,10 +1014,6 @@ namespace BridgeScaleDotNet
         {
             string bsName = cmbScale.Text;
             string bSNameWithID = cmbWeightID.Text;
-
-            //string sellerName = cmbSeller.Text;
-            //string buyerName = cmbBuyer.Text;
-
             string sellerName = txtSellerName.Text;
             string buyerName = txtBuyerName.Text;
 
@@ -1051,7 +1047,6 @@ namespace BridgeScaleDotNet
                 {
                     InsertScaleInformation(weightId, bsName, bSNameWithID, counterID, sellerName, buyerName);
                     GetWeightID();
-
                     // To Last Value to open report
                     informationID = GetLastIdentityValue();
                     hiddenWeightIDReport.Text = informationID;
@@ -1063,32 +1058,13 @@ namespace BridgeScaleDotNet
 
                 informationID = hiddenWeightIDReport.Text;
 
-
-
-                // ---------- SAVE TO Scale_Information1 TABLE ----------
-                //DbContext.Exec(
-                //    @"INSERT INTO Scale_Information1 (InformationID, weight_id, material_code, g_w_u)
-                //  VALUES (@InformationID, @weight_id, @matrial_code, @g_w_unite)",
-                //    new Dictionary<string, object>
-                //    {
-                //    { "@InformationID", informationID },
-                //    { "@weight_id", weightId },
-                //    { "@matrial_code", cmbMaterial.SelectedValue },
-                //    { "@g_w_unite", txtGrossWeight.Text }
-                //    });
-
-                //MessageBox.Show("Data Saved Successfully!");
-
-
-
                 ResetForm();
 
                 if (!String.IsNullOrEmpty(informationID))
                 {
-                    await GetReportAsync(informationID, loadingForm);
+                    //await GetReportAsync(informationID, loadingForm);
+                    await GetReportAsync_PDL(informationID, loadingForm);
                 }
-
-
                 showMainForm();
             }
         }
@@ -1115,7 +1091,8 @@ namespace BridgeScaleDotNet
 
                     try
                     {
-                        await GetReportAsync(informationID, loadingForm);
+                        //await GetReportAsync(informationID, loadingForm);
+                        await GetReportAsync_PDL(informationID, loadingForm);
                     }
                     finally
                     {
@@ -1519,7 +1496,52 @@ namespace BridgeScaleDotNet
 
                 MessageBox.Show("Unable to open the report.\n" + ex.Message);
             }
-        }        
+        }
+
+        private async Task GetReportAsync_PDL(string infoID, ReportLoadingForm loadingForm = null)
+        {
+            string bsName = cmbScale.Text;
+            //string weithID_P = cmbScale.SelectedValue.ToString();
+
+            var infoIDStr = infoID.ToString();
+
+
+            if (!string.IsNullOrWhiteSpace(infoIDStr))
+            {
+                informationID = infoIDStr;
+            }
+            else
+            {
+                MessageBox.Show("Please enter or select a weight ID.", "Scale Report",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            try
+            {
+                rptScaleInfoSub_PDL report = await Task.Run(() =>
+                {
+                    rptScaleInfoSub_PDL result = new rptScaleInfoSub_PDL();
+                    result.Parameters["InformationID"].Value = informationID;
+                    result.RequestParameters = false;
+                    result.CreateDocument();
+                    return result;
+                });
+
+                if (loadingForm != null && !loadingForm.IsDisposed)
+                    loadingForm.Close();
+
+                ReportPrintTool printTool = new ReportPrintTool(report);
+                printTool.ShowRibbonPreviewDialog();
+            }
+            catch (Exception ex)
+            {
+                if (loadingForm != null && !loadingForm.IsDisposed)
+                    loadingForm.Close();
+
+                MessageBox.Show("Unable to open the report.\n" + ex.Message);
+            }
+        }
 
         #endregion
 
