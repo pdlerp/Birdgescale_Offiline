@@ -72,11 +72,11 @@ namespace BridgeScaleDotNet.Services
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    $"Ping API failed.\n\n" +
-                    $"Message: {ex.Message}\n\n" +
-                    $"Inner: {ex.InnerException?.Message}"
-                );
+                //MessageBox.Show(
+                //    $"Ping API failed.\n\n" +
+                //    $"Message: {ex.Message}\n\n" +
+                //    $"Inner: {ex.InnerException?.Message}"
+                //);
 
                 return false;
             }
